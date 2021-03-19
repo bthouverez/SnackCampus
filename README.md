@@ -1,7 +1,8 @@
 # SnackCampus
 
 ### TODO 
-- [ ] Checkout restauration service informations and data
+- [ ] Check for JetStream LoginController for login redirections
+- [ ] Checkout restauration service structure and data
 - [ ] Configure Ldap, write unit tests
 - [ ] Update authentication pipeline when Ldap is ok
 - [ ] Make mails and contact page work (mail server?)
