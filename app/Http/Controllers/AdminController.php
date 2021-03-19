@@ -25,4 +25,10 @@ class AdminController extends Controller
     {
         return view('admin.index');
     }
+
+    public function redirectTo() {
+        if(auth()->user()->is_admin)
+            return redirect('/admin');
+        return redirect('/dashboard');
+    }
 }

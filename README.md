@@ -1,7 +1,7 @@
 # SnackCampus
 
 ### TODO 
-- [ ] Check for JetStream LoginController for login redirections
+- [ ] Fix quick'n'dirty redirection after login
 - [ ] Checkout restauration service structure and data
 - [ ] Configure Ldap, write unit tests
 - [ ] Update authentication pipeline when Ldap is ok

@@ -18,6 +18,8 @@ Route::get('/', function () {
     return view('pages.index');
 });
 
+Route::get('/redirect', [AdminController::class, 'redirectTo'])->middleware('auth');
+
 Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
     return view('dashboard');
 })->name('dashboard');
