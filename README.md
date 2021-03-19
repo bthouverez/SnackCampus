@@ -43,7 +43,7 @@ Migrate and fill up database:
 
     php artisan migrate:fresh --seed
 
-**Next two commands should be executed in two different terminals as they need to be kept open**
+🟥**Next two commands should be executed in two different terminals as they need to be kept open**🟥
 
 Lauching local webserver:
 
