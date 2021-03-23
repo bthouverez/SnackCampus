@@ -14,7 +14,8 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         // \App\Models\User::factory(10)->create();
-        //$this->call(ConsumableSeeder::class);
+        //$this->call(ConsumablesSeeder::class);
+        //$this->call(OrdersSeeder::class);
         $this->call(UsersTableSeeder::class);
     }
 }
