@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use App\Actions\LdapAuthenticate;
 
-use App\Actions\RegisterAccount;
+use App\Actions\AccountAuthenticate;
 use Laravel\Fortify\Actions\AttemptToAuthenticate;
 use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
 use Laravel\Fortify\Actions\PrepareAuthenticatedSession;
@@ -39,14 +39,19 @@ class JetstreamServiceProvider extends ServiceProvider
 
         Jetstream::deleteUsersUsing(DeleteUser::class);
 
+        // Modified authentication pipeline
         Fortify::authenticateThrough(function (Request $request) {
             return array_filter([
                 config('fortify.limiters.login') ? null : EnsureLoginIsNotThrottled::class,
-                //LdapAuthenticate::class,
-                RegisterAccount::class,
-                RedirectIfTwoFactorAuthenticatable::class,
-                AttemptToAuthenticate::class,
-                PrepareAuthenticatedSession::class,
+
+                // 1 - Check for user in Ldap AD
+                LdapAuthenticate::class,
+                // 2 - Check for user in SnackCampus database
+                AccountAuthenticate::class,
+
+                //RedirectIfTwoFactorAuthenticatable::class,
+                //AttemptToAuthenticate::class,
+                //PrepareAuthenticatedSession::class,
             ]);
         });
 

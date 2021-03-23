@@ -41,8 +41,10 @@ Route::post('/register', function() {
 
 
 // Quick CSS template integration
-Route::get('/{page}', function ($page) {
-    $pages = ['about', 'blog', 'blog-details', 'contact', 'gallery', 'index', 'menu', 'reservation', 'stuff'];
-    if(in_array($page, $pages)) return view('pages.'.$page);
-    else return redirect('/');
-});
+$pages = ['about', 'blog', 'blog-details', 'contact', 'gallery', 'index', 'menu', 'reservation', 'stuff'];
+foreach ($pages as $page)
+{
+    Route::get('/{page}', function ($page) {
+        return view('pages.'.$page);
+    });
+}
