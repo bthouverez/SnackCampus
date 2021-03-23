@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Actions\LdapAuthenticate;
 
+use App\Actions\RegisterAccount;
 use Laravel\Fortify\Actions\AttemptToAuthenticate;
 use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
 use Laravel\Fortify\Actions\PrepareAuthenticatedSession;
@@ -41,7 +42,8 @@ class JetstreamServiceProvider extends ServiceProvider
         Fortify::authenticateThrough(function (Request $request) {
             return array_filter([
                 config('fortify.limiters.login') ? null : EnsureLoginIsNotThrottled::class,
-                LdapAuthenticate::class,
+                //LdapAuthenticate::class,
+                RegisterAccount::class,
                 RedirectIfTwoFactorAuthenticatable::class,
                 AttemptToAuthenticate::class,
                 PrepareAuthenticatedSession::class,

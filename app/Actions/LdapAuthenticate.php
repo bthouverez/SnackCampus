@@ -5,8 +5,6 @@ use Closure;
 use Illuminate\Http\Request;
 use LdapRecord\Container;
 
-use LdapRecord\Models\ActiveDirectory\Entry;
-use LdapRecord\Models\ActiveDirectory\User;
 
 class LdapAuthenticate {
 
@@ -17,6 +15,7 @@ class LdapAuthenticate {
     public function handle(Request $request, Closure $next) {
         $connection = Container::getConnection('default');
         $user =  $connection->query()
+            // TODO change 'email' for 'username' or 'login'
             ->where('samaccountname', '=', $request->email)
             ->first();
         if ($connection->auth()->attempt($user['distinguishedname'][0], $request->password)) {
