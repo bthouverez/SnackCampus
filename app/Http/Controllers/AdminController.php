@@ -26,6 +26,11 @@ class AdminController extends Controller
         return view('admin.index');
     }
 
+    /**
+     * Redirect users/admins after login on their dashboard
+     *
+     * @return \Illuminate\Routing\Redirector
+     */
     public function redirectTo() {
         if(auth()->user()->is_admin)
             return redirect('/admin');

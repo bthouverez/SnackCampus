@@ -13,9 +13,10 @@ class RegisterAccount {
      * @param $next Closure
      */
     public function handle(Request $request, Closure $next) {
-        dd($request);
+        //dd($request);
         // Find user
             // create account if false
         // next
+        return $next($request);
     }
 }

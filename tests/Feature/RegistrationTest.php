@@ -11,14 +11,14 @@ class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_screen_can_be_rendered()
+    public function test_registration_screen_can_not_be_rendered()
     {
         $response = $this->get('/register');
-
-        $response->assertStatus(200);
+        $response->assertStatus(302);
+        $response->assertRedirect('/login');
     }
 
-    public function test_new_users_can_register()
+    public function test_new_users_can_not_register()
     {
         $response = $this->post('/register', [
             'name' => 'Test User',
@@ -28,7 +28,7 @@ class RegistrationTest extends TestCase
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature(),
         ]);
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(RouteServiceProvider::HOME);
+        $this->assertGuest();
+        $response->assertRedirect('/login');
     }
 }
