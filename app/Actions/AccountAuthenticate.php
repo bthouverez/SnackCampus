@@ -16,16 +16,17 @@ class AccountAuthenticate {
      * @param $next Closure
      */
     public function handle(Request $request, Closure $next) {
-        $user = null;
+        $user = $users = null;
+        $requestFromStudent = substr($request->name, 0, 4) == "csnd";
 
         // Request from a student
-        if(substr($request->name, 0, 4) == "csnd") {
+        if($requestFromStudent) {
             $user = User::where('name', $request->name)->first();
 
         // Request from other personnal
         } else {
             // Kinda dirty
-            $users = User::where('name', 'NOT LIKE', 'csnd%')->get();
+            $users = User::where('name', 'LIKE', 'ctnd%')->get();
             foreach ($users as $u)
                 if(Hash::check($request->clear_dn, $u->distinguished_name)) {
                     $user = $u;
@@ -35,7 +36,12 @@ class AccountAuthenticate {
 
         if($user == null) {
             $user = new User();
-            $user->name = $request->name;
+            if($requestFromStudent)
+                $user->name = $request->name;
+            else {
+                // TODO
+                $user->name = 'ctnd';
+            }
             $user->distinguished_name = Hash::make($request->clear_dn);
             $user->save();
         }

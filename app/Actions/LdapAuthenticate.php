@@ -21,7 +21,8 @@ class LdapAuthenticate {
         if ($connection->auth()->attempt($user['distinguishedname'][0], $request->password)) {
             // Successfully authenticated user.
             // TODO
-            // dd($user, $user['distinguishedname'], $user['distinguishedname'][0]);
+            // dd($user['distinguishedname'][0], $user['objectguid'][0], $user['samaccountname'][0], $user['displayname'][0]);
+
             $dn = $user['distinguishedname'][0];
             $request->clear_dn = $dn;
             return $next($request);

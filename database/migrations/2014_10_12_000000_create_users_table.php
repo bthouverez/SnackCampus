@@ -17,6 +17,7 @@ class CreateUsersTable extends Migration
             $table->id();
             $table->string('name')->unique();
             $table->boolean('is_admin')->default(false); # Creating non admins by default
+            // TODO hash objectguid
             $table->string('distinguished_name')->unique();
             $table->rememberToken();
             $table->timestamps();
