@@ -71,7 +71,22 @@
                     </li>
                     <li class="nav-item {{ Route::getCurrentRoute()->page == 'contact' ? 'active' : '' }}"><a class="nav-link" href="contact">Contact</a></li>
                     @auth
-                        <li class="nav-item {{ Route::getCurrentRoute()->page == 'profile' ? 'active' : '' }}"><a class="nav-link" href="profile">Profile</a></li>
+                        <li class="nav-item dropdown
+                        {{ Route::getCurrentRoute()->page == 'profile' ? 'active' : '' }}">
+                            <a class="nav-link dropdown-toggle" href="#" id="dropdown-a" data-toggle="dropdown">Account</a>
+                            <div class="dropdown-menu" aria-labelledby="dropdown-a">
+                                <a class="dropdown-item" href="profile">Profile</a>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+
+                                    <x-jet-responsive-nav-link class="dropdown-item" href="{{ route('logout') }}"
+                                                               onclick="event.preventDefault();
+                                    this.closest('form').submit();">
+                                        {{ __('Log Out') }}
+                                    </x-jet-responsive-nav-link>
+                                </form>
+                            </div>
+                        </li>
                     @else
                         <li class="nav-item {{ Route::getCurrentRoute()->page == 'login' ? 'active' : '' }}"><a class="nav-link" href="login">Login</a></li>
                     @endauth

@@ -31,7 +31,7 @@ Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
 Route::get('/admin', [AdminController::class, 'index'])->name('admin.index')->middleware('is_admin');
 
 
-// Disable GET and POST routes on register and profile
+// Disable some JetStream routes
 Route::get('/register', function() {
     return redirect('/login');
 });
@@ -45,6 +45,9 @@ Route::post('/user/profile', function() {
     return redirect('/dashboard');
 });
 
+Route::get('/profile', function() {
+    return redirect('/dashboard');
+});
 
 // Quick CSS template integration
 $pages = ['about', 'blog', 'blog-details', 'contact', 'gallery', 'index', 'menu', 'reservation', 'stuff'];
