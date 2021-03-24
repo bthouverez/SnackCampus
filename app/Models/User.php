@@ -37,6 +37,7 @@ class User extends Authenticatable
         'two_factor_recovery_codes',
         'two_factor_secret',
         'is_admin', # boolean to differentiate users and admins
+        'distinguished_name', # Hash of Ldap DN
     ];
 
     /**
