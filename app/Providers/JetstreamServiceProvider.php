@@ -5,10 +5,7 @@ namespace App\Providers;
 use App\Actions\LdapAuthenticate;
 
 use App\Actions\AccountAuthenticate;
-use Laravel\Fortify\Actions\AttemptToAuthenticate;
 use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
-use Laravel\Fortify\Actions\PrepareAuthenticatedSession;
-use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
 use Illuminate\Http\Request;
 
@@ -45,7 +42,7 @@ class JetstreamServiceProvider extends ServiceProvider
                 config('fortify.limiters.login') ? null : EnsureLoginIsNotThrottled::class,
 
                 // 1 - Check for user in Ldap AD
-                LdapAuthenticate::class,
+                // LdapAuthenticate::class,
                 // 2 - Check for user in SnackCampus database
                 AccountAuthenticate::class,
 

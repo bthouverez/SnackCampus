@@ -31,12 +31,18 @@ Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
 Route::get('/admin', [AdminController::class, 'index'])->name('admin.index')->middleware('is_admin');
 
 
-// Disable GET and POST routes on register
+// Disable GET and POST routes on register and profile
 Route::get('/register', function() {
     return redirect('/login');
 });
 Route::post('/register', function() {
     return redirect('/login');
+});
+Route::get('/user/profile', function() {
+    return redirect('/dashboard');
+});
+Route::post('/user/profile', function() {
+    return redirect('/dashboard');
 });
 
 
@@ -48,3 +54,4 @@ foreach ($pages as $page)
         return view('pages.'.$page);
     });
 }
+
