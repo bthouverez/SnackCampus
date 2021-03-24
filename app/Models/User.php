@@ -34,8 +34,6 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'remember_token',
-        'two_factor_recovery_codes',
-        'two_factor_secret',
         'is_admin', # boolean to differentiate users and admins
         'distinguished_name', # Hash of Ldap DN
     ];
@@ -55,6 +53,5 @@ class User extends Authenticatable
      * @var array
      */
     protected $appends = [
-        'profile_photo_url',
     ];
 }
