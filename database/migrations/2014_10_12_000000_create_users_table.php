@@ -15,10 +15,8 @@ class CreateUsersTable extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
             $table->boolean('is_admin')->default(false); # Creating non admins by default
-            // TODO hash objectguid
-            $table->string('distinguished_name')->unique();
+            $table->string('hash_objectguid')->unique();
             $table->rememberToken();
             $table->timestamps();
         });

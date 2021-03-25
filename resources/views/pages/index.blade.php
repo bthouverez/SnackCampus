@@ -2,6 +2,7 @@
 
 @section('content')
 
+
 <!-- Start slides -->
 <div id="slides" class="cover-slides">
     <ul class="slides-container">

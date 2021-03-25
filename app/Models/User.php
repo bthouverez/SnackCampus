@@ -24,7 +24,6 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name',
     ];
 
     /**
@@ -35,12 +34,12 @@ class User extends Authenticatable
     protected $hidden = [
         'remember_token',
         'is_admin', # boolean to differentiate users and admins
-        'distinguished_name', # Hash of Ldap DN
+        'hash_objectguid', # Hash of Ldap objectguid
     ];
 
     /**
      * The attributes that should be cast to native types.
-     *
+     *m
      * @var array
      */
     protected $casts = [

@@ -17,35 +17,16 @@ class AccountAuthenticate {
      */
     public function handle(Request $request, Closure $next) {
         $user = $users = null;
-        $requestFromStudent = substr($request->name, 0, 4) == "csnd";
-
-        // Request from a student
-        if($requestFromStudent) {
-            $user = User::where('name', $request->name)->first();
-
-        // Request from other personnal
-        } else {
-            // Kinda dirty
-            $users = User::where('name', 'LIKE', 'ctnd%')->get();
-            foreach ($users as $u)
-                if(Hash::check($request->clear_dn, $u->distinguished_name)) {
-                    $user = $u;
-                    break;
-                }
-        }
+        $hash = crypt($request->objectguid, '$6$');
+        $user = User::where('hash_objectguid', $hash)->first();
 
         if($user == null) {
             $user = new User();
-            if($requestFromStudent)
-                $user->name = $request->name;
-            else {
-                // TODO
-                $user->name = 'ctnd';
-            }
-            $user->distinguished_name = Hash::make($request->clear_dn);
+            $user->hash_objectguid = $hash;
             $user->save();
         }
         Auth::login($user);
+        session(['displayname' => $request->displayname]);
         return $next($request);
     }
 }
