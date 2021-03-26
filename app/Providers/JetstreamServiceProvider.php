@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
-use App\Actions\LdapAuthenticate;
+use App\Actions\LocalAuthenticate;
 
+use App\Actions\LdapAuthenticate;
 use App\Actions\AccountAuthenticate;
+
 use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
 use Laravel\Fortify\Fortify;
 use Illuminate\Http\Request;
@@ -36,22 +38,31 @@ class JetstreamServiceProvider extends ServiceProvider
 
         Jetstream::deleteUsersUsing(DeleteUser::class);
 
-        // Modified authentication pipeline
-        Fortify::authenticateThrough(function (Request $request) {
-            return array_filter([
-                config('fortify.limiters.login') ? null : EnsureLoginIsNotThrottled::class,
 
-                // 1 - Check for user in Ldap AD
-                LdapAuthenticate::class,
-                // 2 - Check for user in SnackCampus database
-                AccountAuthenticate::class,
+        if(env('LDAP_LOGGING') == 'true')
+            // Production authentication pipeline
+            Fortify::authenticateThrough(function (Request $request) {
+                return array_filter([
+                    config('fortify.limiters.login') ? null : EnsureLoginIsNotThrottled::class,
 
-                //RedirectIfTwoFactorAuthenticatable::class,
-                //AttemptToAuthenticate::class,
-                //PrepareAuthenticatedSession::class,
-            ]);
-        });
+                    // 1 - Check for user in Ldap AD
+                    LdapAuthenticate::class,
+                    // 2 - Check for user in SnackCampus database
+                    AccountAuthenticate::class,
 
+                ]);
+            });
+        else
+            // Local authentication pipeline
+            Fortify::authenticateThrough(function (Request $request) {
+                return array_filter([
+                    config('fortify.limiters.login') ? null : EnsureLoginIsNotThrottled::class,
+
+                    // Quick login
+                    LocalAuthenticate::class,
+
+                ]);
+            });
     }
 
     /**

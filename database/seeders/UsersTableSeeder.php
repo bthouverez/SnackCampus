@@ -28,6 +28,15 @@ class UsersTableSeeder extends Seeder
                     'created_at' => '2021-03-19 21:45:48',
                     'updated_at' => '2021-03-19 21:45:48',
                 ),
+            1 =>
+                array (
+                    'id' => '2',
+                    'is_admin' => '0',
+                    'hash_objectguid' => '$6$',
+                    'remember_token' => NULL,
+                    'created_at' => '2021-03-19 21:45:48',
+                    'updated_at' => '2021-03-19 21:45:48',
+                ),
         ));
 
 

@@ -5,8 +5,6 @@ use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use LdapRecord\Container;
 
 
 class AccountAuthenticate {
@@ -16,7 +14,9 @@ class AccountAuthenticate {
      * @param $next Closure
      */
     public function handle(Request $request, Closure $next) {
-        $user = $users = null;
+        $users = null;
+        if($request->objectguid == null) return redirect('/login')->withErrors('Incorrect user from LDAP, contact administrator');
+
         $hash = crypt($request->objectguid, '$6$');
         $user = User::where('hash_objectguid', $hash)->first();
 

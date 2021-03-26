@@ -1,14 +1,12 @@
 # SnackCampus
 
 ### TODO 
-- [ ] Fix quick'n'dirty redirection after login
-- [ ] Checkout restauration service structure and data
-- [ ] Configure Ldap, write unit tests
-- [ ] Update authentication pipeline when Ldap is ok
+- [ ] Setup local database architecture
+- [ ] Write feature tests
+- [ ] Generate test data
 - [ ] Make mails and contact page work (mail server?)
-
-### TODO internship ?
 - [ ] Update or change global CSS template and add in content
+
 
 ## About the project
 Website is currently under development and do not have any stable version in production
@@ -32,7 +30,7 @@ Install all JS dependencies (creates and fills node_modules directory):
 
     npm install
 
-Copy then edit environment file (setup database informations):
+Copy then edit environment file (config database and AD access):
     
     cp .env.example .env
     
@@ -57,7 +55,14 @@ Lauching Node.js compiler:
 
 ## Developers
 
-2020 - Mallory Cavalheiro & Vincent Roussel - SIO2 Intership
+### Main developers
+
+Bastien Thouverez - development
+
+Yann Damian - administration, hosting
+
+### Contributors
+2021 - Mallory Cavalheiro & Vincent Roussel (initiators) - SIO2 internship
 
 [Documentation](https://markdown-it.github.io/) 
 
