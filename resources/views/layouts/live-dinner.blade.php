@@ -62,14 +62,35 @@
                     </li>
                     <li class="nav-item dropdown
                         {{ Route::getCurrentRoute()->page == 'blog' ? 'active' : '' }}
-                    {{ Route::getCurrentRoute()->page == 'blog-details' ? 'active' : '' }}">
+                        {{ Route::getCurrentRoute()->page == 'blog-details' ? 'active' : '' }}">
                         <a class="nav-link dropdown-toggle" href="#" id="dropdown-a" data-toggle="dropdown">Blog</a>
                         <div class="dropdown-menu" aria-labelledby="dropdown-a">
                             <a class="dropdown-item" href="blog">blog</a>
                             <a class="dropdown-item" href="blog-details">blog Single</a>
                         </div>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="contact">Contact</a></li>
+                    <li class="nav-item {{ Route::getCurrentRoute()->page == 'contact' ? 'active' : '' }}"><a class="nav-link" href="contact">Contact</a></li>
+                    @auth
+                        <li class="nav-item dropdown
+                        {{ Route::getCurrentRoute()->page == 'profile' ? 'active' : '' }}">
+                            <a class="nav-link dropdown-toggle" href="#" id="dropdown-a" data-toggle="dropdown">Account</a>
+                            <div class="dropdown-menu" aria-labelledby="dropdown-a">
+                                <a class="dropdown-item" href="profile">Profile</a>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+
+                                    <x-jet-responsive-nav-link class="dropdown-item" href="{{ route('logout') }}"
+                                                               onclick="event.preventDefault();
+                                    this.closest('form').submit();">
+                                        {{ __('Log Out') }}
+                                    </x-jet-responsive-nav-link>
+                                </form>
+                            </div>
+                        </li>
+                    @else
+                        <li class="nav-item {{ Route::getCurrentRoute()->page == 'login' ? 'active' : '' }}"><a class="nav-link" href="login">Login</a></li>
+                    @endauth
+
                 </ul>
             </div>
         </div>

@@ -20,18 +20,23 @@ class UsersTableSeeder extends Seeder
 
         \DB::table('users')->insert(array (
             0 =>
-            array (
-                'id' => '1',
-                'name' => 'thouverez',
-                'is_admin' => '1',
-                'remember_token' => NULL,
-                'current_team_id' => NULL,
-                'profile_photo_path' => NULL,
-                'created_at' => '2021-03-19 21:45:48',
-                'updated_at' => '2021-03-19 21:45:48',
-                'two_factor_secret' => NULL,
-                'two_factor_recovery_codes' => NULL,
-            ),
+                array (
+                    'id' => '1',
+                    'is_admin' => '1',
+                    'hash_objectguid' => '$6$$zFflCF0Vu6S9MVy7tE9MrKdHHCJvDUQ8QatJ4PmoZHFRjJVHWPnjaCMqSf20NF7jJ.xwN69y8XXiTFZhZGfWa0',
+                    'remember_token' => NULL,
+                    'created_at' => '2021-03-19 21:45:48',
+                    'updated_at' => '2021-03-19 21:45:48',
+                ),
+            1 =>
+                array (
+                    'id' => '2',
+                    'is_admin' => '0',
+                    'hash_objectguid' => '$6$',
+                    'remember_token' => NULL,
+                    'created_at' => '2021-03-19 21:45:48',
+                    'updated_at' => '2021-03-19 21:45:48',
+                ),
         ));
 
 

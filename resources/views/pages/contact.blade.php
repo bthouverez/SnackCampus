@@ -15,7 +15,7 @@
 	<!-- End All Pages -->
 
 	<!-- Start Contact -->
-	<div class="map-full"></div>
+{{--	<div class="map-full"></div>--}}
 	<div class="contact-box">
 		<div class="container">
 			<div class="row">

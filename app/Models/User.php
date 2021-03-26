@@ -24,7 +24,6 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name',
     ];
 
     /**
@@ -34,14 +33,13 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'remember_token',
-        'two_factor_recovery_codes',
-        'two_factor_secret',
         'is_admin', # boolean to differentiate users and admins
+        'hash_objectguid', # Hash of Ldap objectguid
     ];
 
     /**
      * The attributes that should be cast to native types.
-     *
+     *m
      * @var array
      */
     protected $casts = [
@@ -54,6 +52,5 @@ class User extends Authenticatable
      * @var array
      */
     protected $appends = [
-        'profile_photo_url',
     ];
 }

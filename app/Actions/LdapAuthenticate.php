@@ -17,12 +17,17 @@ class LdapAuthenticate {
         $user =  $connection->query()
             ->where('samaccountname', '=', $request->name)
             ->first();
+        if($user == null) return redirect('/login')->withErrors('User not found');
+
         if ($connection->auth()->attempt($user['distinguishedname'][0], $request->password)) {
             // Successfully authenticated user.
+            //dd($user);
+            $request->objectguid = $user['objectguid'][0];
+            $request->displayname = $user['displayname'][0];
             return $next($request);
         } else {
             // Username or password is incorrect.
-            return redirect('/login')->withErrors('User not found in Ldap Active Directory');
+            return redirect('/login')->withErrors('Bad password');
         }
     }
 }
