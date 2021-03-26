@@ -1,0 +1,42 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+hide members
+show fields
+
+class User  {
+    -id: int
+    -is_admin: bool
+    -hash_objectguid: str
+    -remember_token: bool
+
+}
+
+class Consumable {
+    -id: int
+    '-type: Type
+    -label: str
+    -price: float
+    -date: date
+}
+enum Type {
+    -id: int
+    -label: str
+}
+
+class Order {
+    -id: int
+    '-entree: Consumable
+    '-lunch: Consumable
+    '-drink: Consumable
+    '-yoghurt: Consumable
+    '-dessert: Consumable
+    '-user: User
+    -date: date
+    -delivery: time
+}
+
+Consumable "*" -right- "1" Type : > belong
+Consumable "5" -up-o "*" Order : < concern
+Order "*" -right- "1" User :  < make
+@enduml
