@@ -53,4 +53,8 @@ class User extends Authenticatable
      */
     protected $appends = [
     ];
+
+    public function orders() {
+        return $this->hasMany(Order::class);
+    }
 }
