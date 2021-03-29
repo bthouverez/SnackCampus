@@ -22,7 +22,14 @@ class OrderFactory extends Factory
     public function definition()
     {
         return [
-            //
+            'date' => date('Y-m-d'),
+            'time' => $this->faker->time,
+            'user_id' => $this->faker->numberBetween(1, 2),
+            'lunch_id' => $this->faker->numberBetween(1, 25),
+            'dessert_id' => $this->faker->numberBetween(1, 25),
+            'entree_id' => $this->faker->numberBetween(1, 25),
+            'drink_id' => $this->faker->numberBetween(1, 25),
+            'yoghurt_id' => $this->faker->numberBetween(1, 25),
         ];
     }
 }

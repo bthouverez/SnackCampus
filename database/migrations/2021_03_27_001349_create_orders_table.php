@@ -16,7 +16,7 @@ class CreateOrdersTable extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->date('date');
-            $table->time('delivery');
+            $table->time('time');
             $table->foreignId('user_id')->constrained();
             $table->foreignId('lunch_id')->constrained('consumables');
             $table->foreignId('entree_id')->constrained('consumables');

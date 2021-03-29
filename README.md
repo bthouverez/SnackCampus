@@ -1,9 +1,12 @@
 # SnackCampus
 
 ### TODO 
-- [ ] Setup local database architecture
+- [ ] Migrate to PHP 8
 - [ ] Write feature tests
-- [ ] Generate test data
+- [ ] Generate more test data
+- [ ] Setup in Laravel Sail (Docker)
+- [ ] Automatic pull on prod when commit
+- [ ] Communicate about project (when close to prod)
 - [ ] Make mails and contact page work (mail server?)
 - [ ] Update or change global CSS template and add in content
 
