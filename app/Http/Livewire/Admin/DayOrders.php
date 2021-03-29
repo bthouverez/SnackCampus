@@ -12,9 +12,10 @@ class DayOrders extends Component
     public $all_orders;
     public $day;
     public $available_lunches;
+    public $new_lunch;
 
     public function mount() {
-        $this->all_orders = Order::all()->sortByDesc('date', );
+        $this->all_orders = Order::all()->sortByDesc('date');
         $this->day = date('Y-m-d');
         $this->updatedDay();
     }
@@ -22,6 +23,17 @@ class DayOrders extends Component
     public function updatedDay() {
         $this->orders = $this->all_orders->where('date', $this->day)->sortBy('time');
         $this->available_lunches =  Consumable::where('date', $this->day)->get();
+        $this->new_lunch = '';
+    }
+
+    public function addLunch() {
+        $l = new Consumable();
+        $l->type_id = 1;
+        $l->label = $this->new_lunch;
+        $l->date = $this->day;
+        $l->price = 4.0;
+        $l->save();
+        $this->updatedDay();
     }
 
     public function refresh() {
