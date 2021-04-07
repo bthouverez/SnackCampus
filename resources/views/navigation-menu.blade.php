@@ -18,8 +18,13 @@
                 </div>
                 @if(Auth::user()->is_admin)
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-jet-nav-link href="{{ route('admin.index') }}" :active="request()->routeIs('admin.index')">
-                        {{ __('Admin panel') }}
+                    <x-jet-nav-link href="{{ route('admin.orders') }}" :active="request()->routeIs('admin.orders')">
+                        {{ __('Orders') }}
+                    </x-jet-nav-link>
+                </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-jet-nav-link href="{{ route('admin.stock') }}" :active="request()->routeIs('admin.stock')">
+                        {{ __('Stock') }}
                     </x-jet-nav-link>
                 </div>
                 @endif
@@ -148,11 +153,19 @@
                 {{ __('Dashboard') }}
             </x-jet-responsive-nav-link>
         </div>
-        <div class="pt-2 pb-3 space-y-1">
-            <x-jet-responsive-nav-link href="{{ route('admin.index') }}" :active="request()->routeIs('admin.index')">
-                {{ __('Admin panel') }}
-            </x-jet-responsive-nav-link>
-        </div>
+
+        @if(Auth::user()->is_admin)
+            <div class="pt-2 pb-3 space-y-1">
+                <x-jet-responsive-nav-link href="{{ route('admin.orders') }}" :active="request()->routeIs('admin.orders')">
+                    {{ __('Orders') }}
+                </x-jet-responsive-nav-link>
+            </div>
+            <div class="pt-2 pb-3 space-y-1">
+                <x-jet-responsive-nav-link href="{{ route('admin.stock') }}" :active="request()->routeIs('admin.stock')">
+                    {{ __('Stock') }}
+                </x-jet-responsive-nav-link>
+            </div>
+        @endif
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">

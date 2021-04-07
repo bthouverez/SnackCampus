@@ -28,7 +28,8 @@ Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
 })->name('dashboard');
 
 // Admin dashboard
-Route::get('/admin', [AdminController::class, 'index'])->name('admin.index')->middleware('is_admin');
+Route::get('/admin/orders', [AdminController::class, 'orders'])->name('admin.orders')->middleware('is_admin');
+Route::get('/admin/stock', [AdminController::class, 'stock'])->name('admin.stock')->middleware('is_admin');
 
 
 // Disable some JetStream routes

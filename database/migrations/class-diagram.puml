@@ -17,6 +17,7 @@ class Consumable {
     '-type: Type
     -label: str
     -price: float
+    -stock: int
     -date: date
 }
 enum Type {

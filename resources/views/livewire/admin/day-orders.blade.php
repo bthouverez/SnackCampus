@@ -20,7 +20,7 @@
         </p>
     @endforeach
         @if(!$available_lunches->count())
-            <p class="border-4 rounded w-full mx-4 text-center">Registered lunches will appear here. Fill in <em>Add lunch</em> input and press Enter to add one.</p>
+            <p class="border-4 rounded w-full mx-4 p-3 text-center">No lunch registered for this day</p>
         @endif
     </div>
 
@@ -52,7 +52,7 @@
         @endforeach
         @if(!$orders->count())
             <tr>
-                <td colspan="7" class="text-center border p-3">Users orders will appear here</td>
+                <td colspan="7" class="text-center border p-3">No order registered for this day</td>
             </tr>
         @endif
         </tbody>

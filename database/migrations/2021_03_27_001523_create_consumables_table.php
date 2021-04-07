@@ -17,6 +17,7 @@ class CreateConsumablesTable extends Migration
             $table->id();
             $table->string('label');
             $table->float('price');
+            $table->integer('stock')->default(10);
             $table->date('date')->nullable();
             $table->foreignId('type_id')->constrained();
             $table->timestamps();

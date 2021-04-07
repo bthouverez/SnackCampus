@@ -15,13 +15,23 @@ class AdminController extends Controller
     }
 
     /**
-     * Show the application dashboard.
+     * Show the orders panel.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function orders()
     {
-        return view('admin.index');
+        return view('admin.orders');
+    }
+
+    /**
+     * Show the stock panel.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function stock()
+    {
+        return view('admin.stock');
     }
 
     /**
@@ -31,7 +41,7 @@ class AdminController extends Controller
      */
     public function redirectTo() {
         if(auth()->user()->is_admin)
-            return redirect('/admin');
+            return redirect('/admin/orders');
         return redirect('/dashboard');
     }
 }
