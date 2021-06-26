@@ -1,6 +1,7 @@
 # SnackCampus
 
 ### TODO 
+- [ ] Translate
 - [ ] Migrate to PHP 8
 - [ ] Write feature tests
 - [ ] Generate more test data

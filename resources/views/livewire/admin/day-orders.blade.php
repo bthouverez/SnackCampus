@@ -12,7 +12,9 @@
     </div>
     <h2 class="text-2xl font-bold  px-3 py-2.5">Lunches <input type="text" wire:model="new_lunch" wire:keydown.enter="addLunch" placeholder="Add lunch"></h2>
     <div class="flex sm:wrap align-content-center mb-3">
-    <?php $counters =  $orders->map->lunch->map->label->countBy() ?>
+    @php
+     $counters =  $orders->map->lunch->map->label->countBy();
+    @endphp
     @foreach($available_lunches->map->label as $lunch)
         <p class="border-4 rounded w-full mx-4 text-center">
             <span>{{ $lunch }}</span> <br>

@@ -1,3 +1,18 @@
+input[type=radio] + label {
+  cursor: pointer;
+}
+
+input[type=radio]:checked + label {
+  background-color: #E5E7EB;
+}
+
+input[type=radio]:disabled + label {
+  cursor: not-allowed;
+}
+
+input[type=radio] {
+  display: none;
+}
 /*! tailwindcss v2.0.4 | MIT License | https://tailwindcss.com */
 
 /*! modern-normalize v1.0.0 | MIT License | https://github.com/sindresorhus/modern-normalize */
@@ -15481,7 +15496,7 @@ select {
 }
 
 .min-w-0 {
-  min-width: 0px;
+  min-width: 0;
 }
 
 .min-w-full {
@@ -15498,6 +15513,22 @@ select {
   min-width: -webkit-max-content;
   min-width: -moz-max-content;
   min-width: max-content;
+}
+
+.min-w-1\/8 {
+  min-width: 12%;
+}
+
+.min-w-1\/4 {
+  min-width: 25%;
+}
+
+.min-w-1\/2 {
+  min-width: 50%;
+}
+
+.min-w-3\/4 {
+  min-width: 75%;
 }
 
 .object-contain {
@@ -47451,7 +47482,7 @@ select {
   }
 
   .sm\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .sm\:min-w-full {
@@ -47468,6 +47499,22 @@ select {
     min-width: -webkit-max-content;
     min-width: -moz-max-content;
     min-width: max-content;
+  }
+
+  .sm\:min-w-1\/8 {
+    min-width: 12%;
+  }
+
+  .sm\:min-w-1\/4 {
+    min-width: 25%;
+  }
+
+  .sm\:min-w-1\/2 {
+    min-width: 50%;
+  }
+
+  .sm\:min-w-3\/4 {
+    min-width: 75%;
   }
 
   .sm\:object-contain {
@@ -79343,7 +79390,7 @@ select {
   }
 
   .md\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .md\:min-w-full {
@@ -79360,6 +79407,22 @@ select {
     min-width: -webkit-max-content;
     min-width: -moz-max-content;
     min-width: max-content;
+  }
+
+  .md\:min-w-1\/8 {
+    min-width: 12%;
+  }
+
+  .md\:min-w-1\/4 {
+    min-width: 25%;
+  }
+
+  .md\:min-w-1\/2 {
+    min-width: 50%;
+  }
+
+  .md\:min-w-3\/4 {
+    min-width: 75%;
   }
 
   .md\:object-contain {
@@ -111235,7 +111298,7 @@ select {
   }
 
   .lg\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .lg\:min-w-full {
@@ -111252,6 +111315,22 @@ select {
     min-width: -webkit-max-content;
     min-width: -moz-max-content;
     min-width: max-content;
+  }
+
+  .lg\:min-w-1\/8 {
+    min-width: 12%;
+  }
+
+  .lg\:min-w-1\/4 {
+    min-width: 25%;
+  }
+
+  .lg\:min-w-1\/2 {
+    min-width: 50%;
+  }
+
+  .lg\:min-w-3\/4 {
+    min-width: 75%;
   }
 
   .lg\:object-contain {
@@ -143127,7 +143206,7 @@ select {
   }
 
   .xl\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .xl\:min-w-full {
@@ -143144,6 +143223,22 @@ select {
     min-width: -webkit-max-content;
     min-width: -moz-max-content;
     min-width: max-content;
+  }
+
+  .xl\:min-w-1\/8 {
+    min-width: 12%;
+  }
+
+  .xl\:min-w-1\/4 {
+    min-width: 25%;
+  }
+
+  .xl\:min-w-1\/2 {
+    min-width: 50%;
+  }
+
+  .xl\:min-w-3\/4 {
+    min-width: 75%;
   }
 
   .xl\:object-contain {
@@ -175019,7 +175114,7 @@ select {
   }
 
   .\32xl\:min-w-0 {
-    min-width: 0px;
+    min-width: 0;
   }
 
   .\32xl\:min-w-full {
@@ -175036,6 +175131,22 @@ select {
     min-width: -webkit-max-content;
     min-width: -moz-max-content;
     min-width: max-content;
+  }
+
+  .\32xl\:min-w-1\/8 {
+    min-width: 12%;
+  }
+
+  .\32xl\:min-w-1\/4 {
+    min-width: 25%;
+  }
+
+  .\32xl\:min-w-1\/2 {
+    min-width: 50%;
+  }
+
+  .\32xl\:min-w-3\/4 {
+    min-width: 75%;
   }
 
   .\32xl\:object-contain {
@@ -192176,4 +192287,5 @@ select {
             animation: bounce 1s infinite;
   }
 }
+
 

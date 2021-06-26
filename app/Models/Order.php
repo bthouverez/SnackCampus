@@ -15,7 +15,8 @@ class Order extends Model
 
     // TODO broken
     public function consumables() {
-        return $this->hasMany(Consumable::class);
+//        return $this->hasMany(Consumable::class);
+        return collect([$this->lunch, $this->entree, $this->yoghurt, $this->dessert, $this->drink]);
     }
     public function entree() {
         return $this->hasOne(Consumable::class, 'id','entree_id');
