@@ -50,12 +50,4 @@ Route::get('/profile', function() {
     return redirect('/dashboard');
 });
 
-// Quick CSS template integration
-$pages = ['about', 'blog', 'blog-details', 'contact', 'gallery', 'index', 'menu', 'reservation', 'stuff'];
-foreach ($pages as $page)
-{
-    Route::get('/{page}', function ($page) {
-        return view('pages.'.$page);
-    });
-}
 
